@@ -1,0 +1,8 @@
+# libera só a prévia do link em WhatsApp, Facebook e X; os buscadores seguem bloqueados
+User-agent: facebookexternalhit
+User-agent: WhatsApp
+User-agent: Twitterbot
+Allow: /
+
+User-agent: *
+Disallow: /
