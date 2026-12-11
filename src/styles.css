@@ -125,7 +125,7 @@ a { color: inherit; }
 /* Sequências */
 .seq { position: relative; }
 .seq--hero { height: 450vh; }
-.seq--frio { height: 220vh; }
+.seq--frio { height: 175vh; }
 .seq__sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .seq__media { position: absolute; inset: 0; background: var(--bg); }
 .seq__poster,
@@ -218,7 +218,7 @@ a { color: inherit; }
 .experiencia__prova { display: grid; gap: 1.5rem; }
 
 /* CTA final */
-.cta-final { position: relative; min-height: 78svh; display: grid; align-items: center; overflow: hidden; }
+.cta-final { position: relative; min-height: 70svh; display: grid; align-items: center; overflow: hidden; }
 .cta-final__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 75% 50%; }
 .cta-final::before {
   content: "";
@@ -320,7 +320,7 @@ a { color: inherit; }
   .card h3 { margin-top: .8rem; font-size: 1.3rem; }
   .card p { font-size: .9rem; line-height: 1.45; }
   .section-head { margin-bottom: 1.75rem; }
-  .passo { padding: 1.15rem 0; }
+  .passo { padding: .9rem 0; }
   .manifesto__text { font-size: 1.95rem; }
   .sessao__pin { grid-template-columns: 1fr; }
   .sessao__intro { position: static; }
@@ -471,7 +471,8 @@ a { color: inherit; }
 
 @media (max-width: 768px) {
   .experiencia { grid-template-columns: 1fr; }
-  .experiencia__foto { justify-self: start; max-width: 20rem; }
+  .experiencia__foto { justify-self: start; max-width: 16rem; }
+  .sobre__fotos { max-width: 20rem; }
   .resultados__grade { grid-template-columns: repeat(2, 1fr); }
   .experiencia__foto img { aspect-ratio: 1; }
 }
@@ -512,7 +513,7 @@ a { color: inherit; }
 .player__fechar { position: absolute; top: -3rem; right: 0; width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; background: var(--cream); color: var(--fg); font-size: 1.6rem; line-height: 1; cursor: pointer; }
 
 /* Mentoria */
-.cursos { padding: clamp(4.5rem, 13vh, 9rem) var(--pad); background: var(--fg); color: var(--cream); }
+.cursos { padding: clamp(3.5rem, 9vh, 6rem) var(--pad); background: var(--fg); color: var(--cream); }
 .cursos > * { max-width: 82rem; margin-left: auto; margin-right: auto; }
 .cursos .kicker { color: var(--gold); }
 .cursos p { color: #d9cfbf; }
@@ -525,14 +526,14 @@ a { color: inherit; }
 .cursos__videos { display: grid; align-items: start; grid-template-columns: 1fr 1fr; gap: clamp(.75rem, 1.4vw, 1.25rem); }
 .cursos__videos .video + .video { margin-top: clamp(1.5rem, 4vw, 3.5rem); }
 .cursos__videos .video:focus-visible { outline-color: var(--cream); }
-.cursos__aprende { margin-top: clamp(3.5rem, 9vh, 6rem); }
+.cursos__aprende { margin-top: clamp(2.5rem, 6vh, 4rem); }
 .cursos__sub { margin: 0 0 1.75rem; font-family: var(--font-display); font-weight: 400; font-size: clamp(2rem, 3.4vw, 3.2rem); line-height: 1; }
 .cursos__itens { list-style: none; margin: 0; padding: 0; counter-reset: item; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1.25rem, 2.4vw, 2.5rem); }
 .cursos__itens li { counter-increment: item; padding-top: 1.25rem; border-top: 2px solid var(--gold); }
 .cursos__itens li::before { content: "0" counter(item); font-family: var(--font-display); font-style: italic; font-size: 1.3rem; color: #c9ac7c; }
 .cursos__itens h4 { margin: .6rem 0 .5rem; font: 600 clamp(1.1rem, 1.4vw, 1.3rem)/1.25 var(--font-body); }
 .cursos__itens p { margin: 0; line-height: 1.55; }
-.cursos__fala { margin-top: clamp(3rem, 8vh, 5rem); padding-top: clamp(2.5rem, 6vh, 4rem); border-top: 1px solid #3a3024; text-align: center; }
+.cursos__fala { margin-top: clamp(2rem, 5vh, 3rem); padding-top: clamp(2rem, 4vh, 2.75rem); border-top: 1px solid #3a3024; text-align: center; }
 .cursos__fala blockquote { margin: 0; font-family: var(--font-display); font-style: italic; font-size: clamp(1.9rem, 3.6vw, 3.4rem); line-height: 1.1; text-wrap: balance; }
 .cursos__fala figcaption { margin-top: 1rem; font-size: .9rem; color: #c9ac7c; }
 @media (max-width: 1024px) {
@@ -541,12 +542,15 @@ a { color: inherit; }
   .cursos__itens { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 768px) {
-  .cursos__titulo { font-size: min(21vw, 6rem); }
+  .cursos__titulo { font-size: min(17vw, 5rem); }
+  .cursos__chamada { margin: 1.25rem 0 1.5rem; }
   .cursos__videos .video + .video { margin-top: 0; }
   .cursos__videos .video__titulo { left: .8rem; right: .8rem; bottom: .8rem; font-size: 1.1rem; }
 }
 @media (max-width: 560px) {
-  .cursos__itens { grid-template-columns: 1fr; gap: 1.5rem; }
+  .cursos__itens { gap: 1.5rem 1rem; }
+  .cursos__itens h4 { font-size: 1rem; }
+  .cursos__itens p { font-size: .9rem; line-height: 1.45; }
 }
 
 @media (max-width: 1024px) {
@@ -555,9 +559,9 @@ a { color: inherit; }
 }
 @media (max-width: 768px) {
   .credenciais__lista { grid-template-columns: 1fr; row-gap: 0; }
-  .credenciais__lista li { padding: 1.4rem 0; border-bottom: 1px solid #3a3024; }
+  .credenciais__lista li { padding: 1rem 0; border-bottom: 1px solid #3a3024; }
   .videos__lista { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); scrollbar-width: none; }
-  .videos__lista li { flex: 0 0 68%; scroll-snap-align: start; }
+  .videos__lista li { flex: 0 0 56%; scroll-snap-align: start; }
   .player__fechar { top: -3.2rem; }
 }
 
