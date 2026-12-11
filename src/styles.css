@@ -630,20 +630,31 @@ a { color: inherit; }
 }
 
 @media (max-width: 768px) {
-  .abertura { --foto-h: calc(var(--altura-tela, 100svh) * .82); height: var(--altura-tela, 100svh); min-height: 0; padding: 5.6rem 1.25rem 1.25rem; }
+  .abertura { --foto-h: calc(var(--altura-tela, 100svh) * .74); --ab-nome: min(21vw, calc(var(--altura-tela, 100svh) * .115)); height: var(--altura-tela, 100svh); min-height: 0; padding: 5.6rem 1.25rem 1.25rem; }
   .abertura__painel { width: 74vw; }
   .abertura__texto .kicker { font-size: .66rem; letter-spacing: .12em; margin-bottom: .35rem; max-width: 34ch; }
-  .abertura__nome { font-size: min(23.5vw, calc(var(--altura-tela, 100svh) * .155)); }
-  .abertura__foto { top: calc(var(--altura-tela, 100svh) * .215); right: -4%; }
-  /* o creme sobe por cima da foto para o texto ficar legível */
-  .abertura::after { content: ""; position: absolute; z-index: 0; inset: auto 0 0 0; height: 56%; background: linear-gradient(to top, var(--bg) 62%, transparent); pointer-events: none; }
+  .abertura__nome { font-size: var(--ab-nome); }
+  /* a cabeça começa logo abaixo da última linha do nome */
+  .abertura__foto { top: calc(8.3rem + var(--ab-nome) * 1.6); right: -4%; }
   .abertura__base { max-width: none; }
+  /* o creme acompanha a altura do texto e se desfaz logo acima dele, para não esconder a foto */
+  .abertura__base::before { content: ""; position: absolute; z-index: -1; inset: -3.25rem -1.25rem -1.25rem; background: linear-gradient(to bottom, transparent, var(--bg) 3rem); pointer-events: none; }
   .abertura__chamada { display: block; margin: 0; }
   .abertura__frase { font-size: .95rem; line-height: 1.35; max-width: none; text-wrap: balance; }
   .abertura__chamada .btn { position: absolute; left: 0; right: calc(56px + .75rem); bottom: 0; min-height: 56px; justify-content: center; padding-block: 0; }
   .abertura__provas { margin: .8rem 0 calc(56px + .9rem); padding-top: .7rem; gap: .55rem 1rem; }
   .abertura__provas strong { font-size: 1rem; }
   .abertura__provas span { font-size: .74rem; line-height: 1.3; margin-top: .1rem; }
+}
+
+/* em tela baixa não sobra altura abaixo do nome, então a foto fica ao lado dele */
+@media (max-width: 768px) and (max-height: 760px) {
+  .abertura { --foto-h: min(calc(var(--altura-tela, 100svh) * .7), 120vw); }
+  .abertura__foto { top: 8.6rem; right: -6%; }
+}
+@media (max-width: 768px) and (max-height: 620px) {
+  .abertura__foto { top: 6.6rem; }
+  .abertura__provas span { display: none; }
 }
 
 /* no computador o nome cede espaço para os feitos, em duas colunas e letra maior */
@@ -663,8 +674,6 @@ a { color: inherit; }
   .abertura__frase { font-size: .86rem; }
   .abertura__provas strong { font-size: .9rem; }
   .abertura__provas span { font-size: .7rem; }
-  .abertura__nome { font-size: min(23.5vw, calc(var(--altura-tela, 100svh) * .145)); }
-  .abertura::after { height: 53%; background: linear-gradient(to top, var(--bg) 78%, transparent); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
